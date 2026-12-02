@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>배포 연습</title>
+</head>
+<body>
+  <h2>초간단 메모장</h2>
+  <input id="itemInput" placeholder="내용 입력" />
+  <button onclick="addItem()">추가</button>
+  <ul id="list"></ul>
+
+  <script>
+    // 로컬 테스트용 주소 (나중에 EC2 + Nginx 붙이면 '/api/items'로 바꿀 부분)
+    const API_URL = 'http://localhost:3000/api/items';
+
+    async function loadItems() {
+      const res = await fetch(API_URL);
+      const items = await res.json();
+      document.getElementById('list').innerHTML = items.map(i => `<li>${i.name}</li>`).join('');
+    }
+
+    async function addItem() {
+      const input = document.getElementById('itemInput');
+      if (!input.value) return;
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: input.value })
+      });
+      input.value = '';
+      loadItems();
+    }
+
+    loadItems();
+  </script>
+</body>
+</html>
