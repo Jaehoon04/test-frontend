@@ -5,14 +5,14 @@
   <title>배포 연습</title>
 </head>
 <body>
-  <h2>초간단 메모장</h2>
+  <h2>자동 배포 성공 메모장</h2>
   <input id="itemInput" placeholder="내용 입력" />
   <button onclick="addItem()">추가</button>
   <ul id="list"></ul>
 
   <script>
     // 로컬 테스트용 주소 (나중에 EC2 + Nginx 붙이면 '/api/items'로 바꿀 부분)
-    const API_URL = 'http://localhost:3000/api/items';
+    const API_URL = '/api/items';
 
     async function loadItems() {
       const res = await fetch(API_URL);
